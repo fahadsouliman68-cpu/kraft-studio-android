@@ -36,7 +36,7 @@ class ProjectStore(private val context: Context) {
 
     fun save(project: Project) {
         val stamped = project.copy(updatedAt = System.currentTimeMillis())
-        File(projectsDir, "${project.id}.json").writeText(json.encodeToString(stamped))
+        File(projectsDir, "${project.id}.json").writeText(json.encodeToString(Project.serializer(), stamped))
     }
 
     fun delete(id: String) {
